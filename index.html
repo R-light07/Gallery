@@ -17,12 +17,144 @@
             background-color: #f8f8f8;
             color: #333;
             line-height: 1.6;
+            padding-top: 80px; /* Espaço para a navbar fixa */
         }
         
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
+        }
+        
+        /* Barra de Navegação */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(40, 40, 40, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .navbar.scrolled .nav-logo,
+        .navbar.scrolled .nav-link,
+        .navbar.scrolled .menu-toggle span {
+            color: white;
+        }
+        
+        .navbar.scrolled .menu-toggle span {
+            background-color: white;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+        
+        .logo-img {
+            height: 25px;
+            margin-right: 10px;
+            transition: filter 0.3s ease;
+        }
+
+        .navbar.scrolled .logo-img {
+            filter: invert(1) brightness(2);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #777;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #333;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar.scrolled .nav-link::after {
+            background-color: white;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Menu Hamburguer */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10;
+        }
+        
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #333;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
         }
         
         /* Cabeçalho */
@@ -63,6 +195,12 @@
             background-color: #f0f0f0;
         }
         
+        .select-btn.active {
+            background-color: #333;
+            color: white;
+            border-color: #333;
+        }
+        
         /* Galeria */
         .gallery {
             display: grid;
@@ -91,6 +229,11 @@
             height: 250px;
             object-fit: cover;
             display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
         }
         
         .gallery-item-info {
@@ -107,8 +250,89 @@
             font-size: 14px;
         }
         
+        /* Checkbox para seleção */
+        .gallery-checkbox {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 3px;
+            border: 1px solid #ddd;
+            display: none;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .selection-mode .gallery-checkbox {
+            display: block;
+        }
+        
+        .gallery-checkbox:checked {
+            background-color: #333;
+            border-color: #333;
+        }
+        
+        .gallery-checkbox:checked::after {
+            content: "✓";
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .selection-mode .gallery-item {
+            cursor: default;
+        }
+        
+        .selection-mode .gallery-item:hover {
+            transform: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
         /* Estilos para mobile */
+        @media (max-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
         @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: right 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .navbar.scrolled .nav-menu {
+                background-color: rgba(40, 40, 40, 0.98);
+            }
+            
             .header-content {
                 flex-direction: column;
                 align-items: flex-start;
@@ -125,17 +349,21 @@
             }
             
             .gallery-img {
-                height: 180px;
+                height: 200px;
             }
         }
         
         @media (max-width: 480px) {
+            .nav-menu {
+                width: 85%;
+            }
+            
             .gallery {
                 grid-template-columns: 1fr;
             }
             
             .gallery-img {
-                height: 220px;
+                height: 480px;
             }
         }
         
@@ -302,14 +530,36 @@
     </style>
 </head>
 <body>
+    <!-- Barra de Navegação -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="https://res.cloudinary.com/dpybwlkmu/image/upload/v1761291996/LS1-01_bidmri.png" alt="liteshutter Logo" class="logo-img">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link">Início</a></li>
+                <li><a href="#" class="nav-link">Galleria</a></li>
+                <li><a href="#" class="nav-link">Acerca</a></li>
+                <li><a href="#" class="nav-link">Contactos</a></li>
+            </ul>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    
     <div class="container">
         <header>
             <div class="header-content">
                 <div>
-                    <h1 class="header-title">Studio</h1>
-                    <p class="header-count">25 Items</p>
+                    <h1 class="header-title">Fotos de Estúdio</h1>
+                    <p class="header-count">20 Items</p>
                 </div>
-                <button class="select-btn">Select</button>
+                <button class="select-btn" id="selectBtn">Selecionar</button>
             </div>
         </header>
         
@@ -323,12 +573,12 @@
     <!-- Modal para visualização de imagem -->
     <div class="modal" id="imageModal">
         <span class="close-modal" id="closeModal">&times;</span>
-        <div class="modal-counter" id="modalCounter">1 / 13</div>
+        <div class="modal-counter" id="modalCounter">1 / 20</div>
         <div class="modal-content">
-            <img class="modal-img" id="modalImage">
+            <img class="modal-img" id="modalImage" alt="Imagem da galeria">
             <div class="modal-nav">
-                <button class="nav-btn" id="prevBtn">&#10094;</button>
-                <button class="nav-btn" id="nextBtn">&#10095;</button>
+                <button class="nav-btn" id="prevBtn" aria-label="Imagem anterior">&#10094;</button>
+                <button class="nav-btn" id="nextBtn" aria-label="Próxima imagem">&#10095;</button>
             </div>
             <div class="modal-info">
                 <h2 class="modal-title" id="modalTitle">Título da Imagem</h2>
@@ -340,32 +590,26 @@
     <script>
         // Dados da galeria
         const galleryItems = [
-            { id: 1, title: "Abstract Art", description: "Digital creation", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755721540/IMG-9901_kvls1n.jpg" },
-            { id: 2, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761230324/IMG_9945_ycmjmo.jpg" },
-            { id: 3, title: "Modern Design", description: "Minimalist approach", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755718502/IMG_0333_cic9ij.jpg" },
-            { id: 4, title: "Portrait Series", description: "Character study", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755721541/IMG_0113E_fhpcjl.jpg" },
-            { id: 4, title: "Urban Landscape", description: "City photography", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227739/IMG_8774_d8cnnv.jpg" },
-            { id: 5, title: "Nature Study", description: "Botanical illustration", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227737/IMG_8775_bkwd1s.jpg" },
-            { id: 11, title: "Digital Art", description: "Computer generated", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227697/IMG_8771_sqs0er.jpg" },
-            { id: 14, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227714/IMG_8741_qcbxos.jpg" },
-            { id: 15, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227721/IMG_8728_f2fdih.jpg" },
-            { id: 16, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227724/IMG_8746_i3wkfs.jpg" },
-            { id: 7, title: "Color Theory", description: "Experimental palette", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755721541/IMG_9079_qlpni3.jpg" },
-            
-            { id: 8, title: "Light & Shadow", description: "Photography study", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755721542/IMG_9072_g7ijpw.jpg" },
-            { id: 9, title: "Texture Exploration", description: "Tactile surfaces", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755757150/IMG_9871_tauxd1.jpg" },
-            { id: 10, title: "Geometric Forms", description: "Mathematical art", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227695/IMG_1364_r2wx86.jpg" },
-            { id: 25, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227731/IMG_2966_bdypyv.jpg" },
-            { id: 12, title: "Mixed Media", description: "Combined techniques", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761227705/IMG_2958_my4uan.jpg" },
-            
-            { id: 20, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761229417/IMG_2941_mf37ip.jpg" },
-            { id: 17, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761230435/DSC_3137_lrtmnx.jpg" },
-            { id: 18, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761229672/DSC_3087_sql8bd.jpg" },
-            { id: 19, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761229667/DSC_3093_lujy9v.jpg" },
-            { id: 21, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761229545/IMG_5410_j9cijh.jpg" },
-            { id: 22, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761229548/IMG_5428_e2dwnh.jpg" },
-            { id: 22, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1755721541/IMG_9110_upxsa8.jpg" },
-            { id: 24, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761230254/IMG_0051_ejxkuh.jpg" }
+            { id: 1, title: "Urban Landscape", description: "City photography", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289657/IMG_0001_yxjgv8.jpg" },
+            { id: 2, title: "Digital Art", description: "Computer generated", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289678/IMG_0002_xguzyv.jpg" },
+            { id: 3, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289715/IMG_0003_z6uifw.jpg" },
+            { id: 4, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289653/IMG_0004_btungh.jpg" },
+            { id: 5, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289719/IMG_0005_zpanuj.jpg" },
+            { id: 6, title: "Nature Study", description: "Botanical illustration", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289720/IMG_0006_wvjv3c.jpg" },
+            { id: 7, title: "Abstract Art", description: "Digital creation", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289643/IMG_0007_pnfxvk.jpg" },
+            { id: 8, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289622/IMG_0008_t2ifrw.jpg" },
+            { id: 9, title: "Geometric Forms", description: "Mathematical art", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289681/IMG_0009_rcbgyz.jpg" },
+            { id: 10, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289645/IMG_0010_n3xmgq.jpg" },
+            { id: 11, title: "Mixed Media", description: "Combined techniques", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289677/IMG_0011_l9ssjl.jpg" },
+            { id: 12, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289849/IMG_0012_elofjg.jpg" },
+            { id: 13, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289657/IMG_0013_fpexwg.jpg" },
+            { id: 14, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289700/IMG_0014_hxpqz6.jpg" },
+            { id: 15, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289696/IMG_0015_sp2l8k.jpg" },
+            { id: 16, title: "Experimental", description: "Conceptual work", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289645/IMG_0016_hf5bpu.jpg" },
+            { id: 17, title: "Modern Design", description: "Minimalist approach", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289624/IMG_0017_uxkvpr.jpg" },
+            { id: 18, title: "Portrait Series", description: "Character study", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289850/IMG_0018_vusybf.jpg" },            
+            { id: 19, title: "Color Theory", description: "Experimental palette", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289697/IMG_0019_n83jp0.jpg" },            
+            { id: 20, title: "Light & Shadow", description: "Photography study", imgUrl: "https://res.cloudinary.com/dpybwlkmu/image/upload/v1761289722/IMG_0020_m1mxah.jpg" } 
         ];
         
         // Elementos DOM
@@ -378,9 +622,18 @@
         const closeModal = document.getElementById('closeModal');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
+        const selectBtn = document.getElementById('selectBtn');
+        const headerCount = document.querySelector('.header-count');
+        
+        // Elementos da navbar
+        const navbar = document.getElementById('navbar');
+        const navMenu = document.getElementById('navMenu');
+        const menuToggle = document.getElementById('menuToggle');
         
         // Variáveis de estado
         let currentImageIndex = 0;
+        let isSelectionMode = false;
+        let selectedItems = [];
         
         // Gerar galeria
         function generateGallery() {
@@ -390,7 +643,8 @@
                 const galleryItem = document.createElement('div');
                 galleryItem.className = 'gallery-item';
                 galleryItem.innerHTML = `
-                    <img src="${item.imgUrl}" alt="${item.title}" class="gallery-img">
+                    <input type="checkbox" class="gallery-checkbox" id="checkbox-${item.id}" data-id="${item.id}">
+                    <img src="${item.imgUrl}" alt="${item.title}" class="gallery-img" loading="lazy">
                     <div class="gallery-item-info">
                         <h3 class="gallery-item-title">${item.title}</h3>
                         <p class="gallery-item-desc">${item.description}</p>
@@ -398,8 +652,14 @@
                 `;
                 
                 // Adicionar evento de clique para abrir modal
-                galleryItem.addEventListener('click', () => {
-                    openModal(index);
+                galleryItem.addEventListener('click', (e) => {
+                    if (!isSelectionMode) {
+                        openModal(index);
+                    } else {
+                        const checkbox = galleryItem.querySelector('.gallery-checkbox');
+                        checkbox.checked = !checkbox.checked;
+                        updateSelection(checkbox);
+                    }
                 });
                 
                 gallery.appendChild(galleryItem);
@@ -441,6 +701,61 @@
             document.body.style.overflow = 'auto'; // Restaurar scroll no body
         }
         
+        // Alternar modo de seleção
+        function toggleSelectionMode() {
+            isSelectionMode = !isSelectionMode;
+            selectBtn.classList.toggle('active', isSelectionMode);
+            gallery.classList.toggle('selection-mode', isSelectionMode);
+            
+            if (!isSelectionMode) {
+                // Limpar seleções ao sair do modo de seleção
+                selectedItems = [];
+                document.querySelectorAll('.gallery-checkbox').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                selectBtn.textContent = 'Select';
+            } else {
+                selectBtn.textContent = 'Cancel';
+            }
+        }
+        
+        // Atualizar seleção
+        function updateSelection(checkbox) {
+            const id = parseInt(checkbox.dataset.id);
+            
+            if (checkbox.checked) {
+                selectedItems.push(id);
+            } else {
+                selectedItems = selectedItems.filter(itemId => itemId !== id);
+            }
+            
+            // Atualizar texto do botão se houver seleções
+            if (isSelectionMode && selectedItems.length > 0) {
+                selectBtn.textContent = `Selected (${selectedItems.length})`;
+            } else if (isSelectionMode) {
+                selectBtn.textContent = 'Cancel';
+            }
+        }
+        
+        // Funções da navbar
+        function toggleMenu() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+        
+        function closeMenu() {
+            menuToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+        }
+        
+        function handleScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+        
         // Event listeners
         closeModal.addEventListener('click', closeImageModal);
         
@@ -452,6 +767,16 @@
         nextBtn.addEventListener('click', (e) => {
             e.stopPropagation(); // Impedir que o clique feche o modal
             nextImage();
+        });
+        
+        selectBtn.addEventListener('click', toggleSelectionMode);
+        
+        // Event listeners da navbar
+        menuToggle.addEventListener('click', toggleMenu);
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
         });
         
         // Fechar modal ao clicar fora da imagem
@@ -473,6 +798,12 @@
                 }
             }
         });
+        
+        // Event listener para scroll
+        window.addEventListener('scroll', handleScroll);
+        
+        // Atualizar contador de itens
+        headerCount.textContent = `${galleryItems.length} Items`;
         
         // Inicializar galeria
         generateGallery();
